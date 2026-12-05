@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#173b57">
+<title>Сан есім әлемі — өзін-өзі бағалау</title>
+<style>
+:root{--navy:#173b57;--blue:#27627f;--pale:#edf4f8;--ink:#20313d;--muted:#657784;--line:#d9e3e9;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:#f3f6f8;color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+header{background:linear-gradient(135deg,#173b57,#27627f);color:white;padding:34px 18px 28px;text-align:center}
+header .eyebrow{font-size:12px;letter-spacing:2px;text-transform:uppercase;opacity:.8}
+h1{font-size:clamp(25px,6vw,36px);line-height:1.15;margin:10px auto;max-width:650px}
+header p{margin:8px auto 0;max-width:560px;color:#e3edf3}
+main{max-width:760px;margin:22px auto;padding:0 14px 40px}
+.panel,.task{background:white;border:1px solid var(--line);border-radius:18px;padding:20px;margin:14px 0;box-shadow:0 5px 18px #173b570b}
+h2{font-size:20px;margin:0 0 8px;color:var(--navy)}
+h3{font-size:16px;margin:0 0 10px}
+.small{font-size:13px;color:var(--muted);margin:4px 0 14px}
+label.field{display:block;font-weight:650;margin:12px 0 6px}
+input[type=text]{width:100%;padding:13px 14px;border:1px solid #bfccd5;border-radius:11px;font:inherit}
+.task-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+.tag{background:var(--pale);color:var(--blue);padding:5px 10px;border-radius:99px;font-size:12px;font-weight:700;white-space:nowrap}
+.criteria{display:grid;gap:9px}
+.choice{display:flex;gap:10px;align-items:flex-start;padding:12px;border:1px solid var(--line);border-radius:12px;cursor:pointer}
+.choice:has(input:checked){border-color:var(--blue);background:#f0f7fa}
+.choice input{margin-top:5px;accent-color:var(--blue);transform:scale(1.12)}
+.points{font-weight:800;color:var(--navy);white-space:nowrap}
+button{border:0;border-radius:12px;padding:13px 17px;font:inherit;font-weight:700;cursor:pointer}
+.primary{background:var(--navy);color:white;width:100%;margin-top:10px}
+.secondary{background:var(--pale);color:var(--navy)}
+#result{display:none}
+.result-score{font-size:32px;font-weight:850;color:var(--navy)}
+.result-row{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--line)}
+.notice{background:#fff8e8;border:1px solid #f0dfb8;border-radius:12px;padding:12px;color:#70551b;font-size:13px}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:8px 15px 28px}
+@media print{body{background:white}.no-print,header{display:none!important}main{margin:0;max-width:none}.panel,.task{box-shadow:none;break-inside:avoid}}
+</style>
+</head>
+<body>
+<header>
+ <div class="eyebrow">Интерактивті бағалау парағы</div>
+ <h1>Сан есім әлемі</h1>
+ <p>Өз біліміңді бағала • Дескрипторларға сүйен • Нәтижеңді көр</p>
+</header>
+<main>
+ <section class="panel">
+  <h2>Студент туралы мәлімет</h2>
+  <label class="field" for="student">Аты-жөніңіз</label>
+  <input id="student" type="text" placeholder="Аты-жөніңізді толық жазыңыз" autocomplete="name">
+  <p class="small">Әр тапсырма бойынша өз жұмысыңызға сәйкес келетін бір деңгейді таңдаңыз.</p>
+ </section>
+
+ <section class="task">
+  <div class="task-head"><h2>1-тапсырма</h2><span class="tag">Топтық жұмыс</span></div>
+  <h3>«Бір нысан – алты мағына» әдісі</h3>
+  <p class="small">Алма, футбол алаңы немесе топ көрінісі бойынша орындалған жұмысыңызды бағалаңыз.</p>
+  <div class="criteria">
+   <label class="choice"><input type="radio" name="t1" value="47"><span>Сан есімнің алты мағыналық түріне сәйкес мысалдар құрастырдым.</span><span class="points">40–54</span></label>
+   <label class="choice"><input type="radio" name="t1" value="60"><span>Сан есімдерді мағыналық түрлеріне қарай ажыраттым.</span><span class="points">55–64</span></label>
+   <label class="choice"><input type="radio" name="t1" value="67"><span>Өз мысалдарымды түсіндіріп, топ жұмысын қорғадым.</span><span class="points">65–69</span></label>
+  </div>
+ </section>
+
+ <section class="task">
+  <div class="task-head"><h2>2-тапсырма</h2><span class="tag">Жеке жұмыс</span></div>
+  <h3>«Сөз құрамын сарала» әдісі</h3>
+  <p class="small">Берілген сан есімдерге жасаған морфологиялық талдауыңызды бағалаңыз.</p>
+  <div class="criteria">
+   <label class="choice"><input type="radio" name="t2" value="75"><span>Берілген сан есімдердің түбірі мен қосымшаларын дұрыс ажыраттым.</span><span class="points">70–79</span></label>
+   <label class="choice"><input type="radio" name="t2" value="82"><span>Сан есімдердің жасалу жолын анықтап, морфологиялық талдау жасадым.</span><span class="points">80–84</span></label>
+   <label class="choice"><input type="radio" name="t2" value="88"><span>Сан есімнің мағыналық түрін анықтап, дәлелдедім.</span><span class="points">85–90</span></label>
+  </div>
+ </section>
+
+ <section class="task">
+  <div class="task-head"><h2>3-тапсырма</h2><span class="tag">Жұптық жұмыс</span></div>
+  <h3>«Сатылай талдау – білім баспалдағы» әдісі</h3>
+  <p class="small">Мақал-мәтелдер мен нақыл сөздерге жұппен жасаған талдауыңызды бағалаңыз.</p>
+  <div class="criteria">
+   <label class="choice"><input type="radio" name="t3" value="93"><span>Мақал-мәтелден сан есімдерді тауып, жұптық диалог арқылы сатылай талдадым.</span><span class="points">91–94</span></label>
+   <label class="choice"><input type="radio" name="t3" value="98"><span>Морфологиялық, құрамдық, мағыналық белгілері мен сөйлемдегі қызметін жүйелі көрсетіп, жұбыммен пікір алмастым.</span><span class="points">95–100</span></label>
+  </div>
+ </section>
+
+ <section class="panel no-print">
+  <div class="notice">Ескерту: әр тапсырмада бір ғана дескриптор деңгейін таңдаңыз. Көрсетілген балл — сол аралықтың үлгілік өкілі.</div>
+  <button class="primary" onclick="showResult()">Нәтижені шығару</button>
+ </section>
+
+ <section class="panel" id="result" aria-live="polite">
+  <h2>Өзін-өзі бағалау нәтижесі</h2>
+  <p id="studentName" class="small"></p>
+  <div id="rows"></div>
+  <p class="small">Үш тапсырма бойынша таңдалған деңгейлер төменде көрсетілді. Бұл балдар қосылмайды, өйткені бастапқы дескрипторларда әр тапсырмаға жеке балл аралығы берілген.</p>
+  <div class="no-print" style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px">
+   <button class="secondary" onclick="window.print()">Нәтижені басып шығару / PDF</button>
+   <button class="secondary" onclick="copyResult()">Нәтижені көшіру</button>
+  </div>
+  <p id="copied" class="small"></p>
+ </section>
+</main>
+<footer>Сан есімнің мағыналық түрлері • Өзін-өзі бағалау</footer>
+<script>
+const ranges={t1:["40–54 балл","55–64 балл","65–69 балл"],t2:["70–79 балл","80–84 балл","85–90 балл"],t3:["91–94 балл","95–100 балл"]};
+let summary="";
+function showResult(){
+ const name=document.getElementById('student').value.trim();
+ if(!name){alert('Алдымен аты-жөніңізді енгізіңіз.');return;}
+ const chosen={};
+ for(const t of ['t1','t2','t3']){
+  const el=document.querySelector('input[name="'+t+'"]:checked');
+  if(!el){alert('Үш тапсырманың барлығына баға таңдаңыз.');return;}
+  chosen[t]=el;
+ }
+ const labels={t1:'1-тапсырма — топтық жұмыс',t2:'2-тапсырма — жеке жұмыс',t3:'3-тапсырма — жұптық жұмыс'};
+ const out=document.getElementById('rows');out.innerHTML='';
+ summary='Өзін-өзі бағалау нәтижесі\nСтудент: '+name+'\n';
+ for(const t of ['t1','t2','t3']){
+  const el=chosen[t],range=ranges[t][Array.from(document.querySelectorAll('input[name="'+t+'"]')).indexOf(el)];
+  const row=document.createElement('div');row.className='result-row';
+  const a=document.createElement('span');a.textContent=labels[t];
+  const b=document.createElement('strong');b.textContent=range;
+  row.append(a,b);out.append(row);
+  summary+=labels[t]+': '+range+'\n';
+ }
+ document.getElementById('studentName').textContent='Студент: '+name;
+ document.getElementById('result').style.display='block';
+ document.getElementById('result').scrollIntoView({behavior:'smooth'});
+}
+async function copyResult(){
+ try{await navigator.clipboard.writeText(summary);document.getElementById('copied').textContent='Нәтиже көшірілді.';}
+ catch(e){document.getElementById('copied').textContent='Көшіру қолжетімсіз. Басып шығару арқылы PDF сақтаңыз.';}
+}
+</script>
+</body>
+</html>
